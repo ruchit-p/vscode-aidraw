@@ -22,7 +22,7 @@ export class AIDrawMCPServer {
   constructor() {
     try {
       // Set extension path if available from environment or command line
-      const extensionPath = process.env.AIDRAW_EXTENSION_PATH || path.dirname(path.dirname(__dirname));
+      const extensionPath = process.env.AIDRAW_EXTENSION_PATH || path.dirname(__dirname);
       if (extensionPath && fs.existsSync(extensionPath)) {
         StateManager.setExtensionPath(extensionPath);
         console.error(`[MCP Server] Using extension path: ${extensionPath}`);
@@ -346,14 +346,9 @@ export class AIDrawMCPServer {
    * Setup file watcher for state changes
    */
   private setupFileWatcher(): void {
-    // Try extension directory first, then temp directory
-    const extensionPath = process.env.AIDRAW_EXTENSION_PATH || path.dirname(path.dirname(__dirname));
-    let stateDir = path.join(extensionPath, '.tldraw');
-    
-    // Fallback to temp directory if extension directory doesn't exist
-    if (!fs.existsSync(stateDir)) {
-      stateDir = path.join(os.tmpdir(), 'aidraw-data');
-    }
+    // Always use extension directory for consistency
+    const extensionPath = process.env.AIDRAW_EXTENSION_PATH || path.dirname(__dirname);
+    const stateDir = path.join(extensionPath, '.tldraw');
     
     const stateFile = path.join(stateDir, 'canvas-state.json');
     
@@ -383,13 +378,11 @@ export class AIDrawMCPServer {
     const transport = new StdioServerTransport();
     await (this.server as any).connect(transport);
     
-    const extensionPath = process.env.AIDRAW_EXTENSION_PATH || path.dirname(path.dirname(__dirname));
-    let stateDir = path.join(extensionPath, '.tldraw');
-    if (!fs.existsSync(stateDir)) {
-      stateDir = path.join(os.tmpdir(), 'aidraw-data');
-    }
+    const extensionPath = process.env.AIDRAW_EXTENSION_PATH || path.dirname(__dirname);
+    const stateDir = path.join(extensionPath, '.tldraw');
     
     console.error('[MCP Server] AIDraw MCP server started successfully');
+    console.error(`[MCP Server] Extension path: ${extensionPath}`);
     console.error(`[MCP Server] State directory: ${stateDir}`);
   }
 }

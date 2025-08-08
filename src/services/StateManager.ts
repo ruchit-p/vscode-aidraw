@@ -26,14 +26,22 @@ export class StateManager {
   private static extensionPath: string | null = null;
   
   private constructor() {
-    // Use extension directory if available, otherwise fall back to temp directory
+    // Priority order for finding .tldraw directory:
+    // 1. Extension path (primary location for consistency)
+    // 2. Environment variable override (if explicitly set)
+    // 3. Temp directory (fallback)
+    
     if (StateManager.extensionPath) {
       this.dataDir = path.join(StateManager.extensionPath, '.tldraw');
       console.log('[StateManager] Using extension directory:', this.dataDir);
+    } else if (process.env.AIDRAW_EXTENSION_PATH) {
+      // Allow environment variable override for MCP server
+      this.dataDir = path.join(process.env.AIDRAW_EXTENSION_PATH, '.tldraw');
+      console.log('[StateManager] Using extension path from environment:', this.dataDir);
     } else {
-      // Fallback for MCP server when extension path not set
+      // Fallback for MCP server when extension path not available
       this.dataDir = path.join(os.tmpdir(), 'aidraw-data');
-      console.log('[StateManager] Using temp directory:', this.dataDir);
+      console.log('[StateManager] Using temp directory (fallback):', this.dataDir);
     }
     this.initializeStorage();
     this.loadFromDisk();
