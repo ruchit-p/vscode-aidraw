@@ -3,11 +3,14 @@
   "displayName": "AIDraw - AI-Powered Canvas",
   "description": "A tldraw canvas integrated with VSCode for AI-assisted drawing and diagramming",
   "version": "1.0.0",
+  "license": "Apache-2.0",
   "publisher": "aidraw",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
+  "categories": [
+    "Other"
+  ],
   "activationEvents": [
     "onCommand:aidraw.openCanvas"
   ],
